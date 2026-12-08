@@ -20,50 +20,62 @@
  */
 ?>
 <style>
-    .spane{
-        position:relative;
-    }
-    p {
+    .etransactions-presentation p {
         margin: 0;
         word-wrap: break-word;
     }
-        ul, ol {
+    .etransactions-presentation ul,
+    .etransactions-presentation ol {
         margin: 0;
     }
-    .shape {
-        position: relative;
-        word-wrap: break-word;
+    .etransactions-presentation .shape,
+    .etransactions-presentation .table-scroll {
+        margin-block-start: 20px;
     }
-    .table-pres {
-        position: absolute;
-        width:70
+    .etransactions-presentation .presentation-brand p {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 20px;
     }
-    table{
-    border-collapse:separate;
-    border-spacing:2px;}
+    .etransactions-presentation img {
+        max-inline-size: 100%;
+        block-size: auto;
+    }
+    .etransactions-presentation .table-scroll {
+        contain: inline-size;
+        overflow-x: auto;
+    }
+    .etransactions-presentation .table-pres {
+        inline-size: 100%;
+        min-inline-size: 540px;
+        border-collapse: separate;
+        border-spacing: 2px;
+    }
 </style>
 
-<span class="spane">
-    <article role="article" class="slide" title="Slide 1" style=" height: 800px; ">
+<div class="etransactions-presentation">
+    <article role="article" class="slide" title="Slide 1">
 <section class="slide-content" title="Slide content" style="">
       <div>
         <p><?php echo $block->escapeHtml(__('Module version: %1', $block->getModuleVersion())); ?></p>
       </div>
-      <div class="shape" title="Rectangle" style="width:382px; height:88px; top:16px; left:27px">
+      <div class="shape" title="Rectangle">
 <p style="font-weight:bold;font-style:normal;text-decoration:none;background-color:inherit;color:#7F7F7F;font-family:Questrial;font-size:9.0pt;font-variant:normal;text-align:justify;direction:ltr;">
 Grâce à ce module pour E-transactions, en fonction de l'offre que vous avez choisie (Access ou Premium),vous pourrez en une seule intégration, proposer de nombreux moyens de paiement, disposer d'une page de paiement sécurisée personnalisée, multi-langues et multidevises et proposer du débit à validation de commande, à l'expédition ou encore en 3 fois sans frais à vos clients.<span style="font-weight:normal;color:#000000;">
 &nbsp;</span>
 </p>
 </div>
-<div class="shape" title="Rectangle" style="width:422px; height:27px; left:511px">
+<div class="shape presentation-brand" title="Rectangle">
 <p align="right" style="font-weight:bold; font-style:normal; text-decoration:none; background-color:inherit; color:#008C94; font-family:Questrial; font-size:16.0pt; font-variant:normal; text-align:right; direction:ltr;">
-<img src="<?php echo $this->getViewFileUrl('CreditAgricole_Etransactions::images/CA.jpg'); ?>" style="top: -82px; left: -180px; position: absolute;"/>
-<img src="<?php echo $this->getViewFileUrl('CreditAgricole_Etransactions::images/etransactions-lg.png'); ?>" style="top: -94px; left: 49px; position: absolute;width: 180px;"/>
+<img src="<?php echo $this->getViewFileUrl('CreditAgricole_Etransactions::images/CA.jpg'); ?>"/>
+<img src="<?php echo $this->getViewFileUrl('CreditAgricole_Etransactions::images/etransactions-lg.png'); ?>" style="width: 180px;"/>
 Solution de paiement du Crédit Agricole<span style="font-weight:normal;font-family:Calibri;">
 </span>
 </p>
       </div>
-<div class="shape" title="Rectangle" style="width:290px; top:20px; left:662px; border-color: #098C95; border-style: dashed; border-width: 2px; padding: 10px;">
+<div class="shape" title="Rectangle" style="border-color: #098C95; border-style: dashed; border-width: 2px; padding: 10px;">
       <p style="font-weight:bold;font-style:normal;text-decoration:none;background-color:inherit;color:#098C95;font-family:Questrial;font-size:16.0pt;font-variant:normal;text-align:justify;direction:ltr;">
 Une Question ?<span style="font-weight:normal;color:#000000;font-family:Arial;font-size:14.0pt;">
 </span>
@@ -92,7 +104,7 @@ support@E-transactions.fr</span>
 
 </p>
 </div>
-<div class="shape" title="Rectangle" style="width:290px; top:45px; left:662px; border-style: dashed; border-color: #098C95; border-width: 2px; padding: 10px;">
+<div class="shape" title="Rectangle" style="border-style: dashed; border-color: #098C95; border-width: 2px; padding: 10px;">
         <p style="font-weight:bold;font-style:normal;text-decoration:none;background-color:inherit;color:#098C95;font-family:Questrial;font-size:16.0pt;font-variant:normal;text-align:justify;direction:ltr;">
 Comment souscrire ?<span style="font-weight:normal;color:#000000;font-family:Arial;font-size:14.0pt;">
 </span>
@@ -124,7 +136,8 @@ http://www.credit-agricole.fr/</span>
 </a>
 </p>
       </div>
-<table cellpadding="0" cellspacing="2" bordercolor="#FFFFFF" class="table-pres" style="top:130px; left:20px" title="">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Comparaison des modules Access et Premium">
+<table cellpadding="0" cellspacing="2" bordercolor="#FFFFFF" class="table-pres" title="">
       <tbody>
 <tr>
 <td colspan="1" rowspan="1" bgcolor="#098C95" style="width:260px; height:44px;">
@@ -425,10 +438,11 @@ American Express, PayPal, Cofinoga, Leetchi,...</span>
     </tr>
 </tbody>
 </table>
-<div class="shape" title="" style="width:276px; height:66px; top:237px; left:660px">
+</div>
+<div class="shape" title="">
 <p style="font-weight:normal;font-style:italic;text-decoration:none;background-color:inherit;color:#000000;font-family:Calibri;font-size:8.0pt;font-variant:normal;text-align:left;direction:ltr;">
 *L'utilisation de Paypal nécessite l'ouverture directe d'un compte auprès de Paypal en indiquant votre compte bancaire Crédit Agricole comme compte Créditeur E-transactions ce qui permet d'intégrer Paypal votre page de paiement et de les retrouver dans le back office Vision E-transactions</p>
 </div>
   </section>
  </article>
-  </span>
+  </div>
